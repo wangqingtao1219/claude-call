@@ -6,4 +6,20 @@ $empty = 20 - $full
 $bar = ("#" * $full) + ("-" * $empty)
 $dir = Split-Path -Leaf (Get-Location)
 $model = $env:ANTHROPIC_MODEL
-Write-Output "$dir | $model | context $bar $pct%"
+
+# ANSI 颜色
+$ESC = [char]27
+$RESET = "$ESC[0m"
+$YELLOW = "$ESC[33m"
+$RED = "$ESC[31m"
+
+# 根据百分比设置颜色
+if ($pct -ge 80) {
+    $color = $RED
+} elseif ($pct -ge 40) {
+    $color = $YELLOW
+} else {
+    $color = $RESET
+}
+
+Write-Output "$dir | $model | ${color}context $bar $pct%$RESET"
